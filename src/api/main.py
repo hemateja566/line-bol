@@ -38,8 +38,8 @@ from datetime import datetime
 import os
 
 # Local imports from our models module
-from api.models import ReportCreate, Community, CommunityMembership
-from api.postgis_search import haversine_distance_m
+from models import ReportCreate, Community, CommunityMembership
+from postgis_search import haversine_distance_m
 
 # Initialize FastAPI application
 app = FastAPI(title="Line-Bol API", version="1.0.0")
@@ -838,4 +838,6 @@ async def get_community_alerts(community_id: str, user_id: str = None):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    import os
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
