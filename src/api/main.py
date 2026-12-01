@@ -311,6 +311,11 @@ async def health():
     """Health check endpoint - verifies the API is running."""
     return {"status": "ok", "message": "Line-Bol API is running"}
 
+@app.get("/")
+async def root():
+    """Root endpoint - welcome message."""
+    return {"message": "Line Bol API is running", "status": "success"}
+
 
 # ==============================================================================
 # SECTION 9: COMMUNITY GROUPS ENDPOINTS (Blueprint Addition)
