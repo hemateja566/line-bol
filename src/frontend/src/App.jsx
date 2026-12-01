@@ -7,7 +7,7 @@ const App = () => {
   const [intent, setIntent] = useState(null);
   const [statusQuery, setStatusQuery] = useState(false);
 
-  const API_URL = 'http://localhost:8000/api';
+  const API_URL = 'https://line-bol-1.onrender.com/api';
 
   const submitReport = async (data) => {
     try {
@@ -81,7 +81,7 @@ const App = () => {
         {intent && (
           <div className="intent-card">
             <h3>Intent Classification</h3>
-            <p><strong>Text:</> {intent.intent}</strong></p>
+            <p><strong>Text:</strong> {intent.intent}</p>
             <p>Confidence: {Math.round(intent.confidence * 100)}%</p>
             <p>{intent.explanation || ''}</p>
           </div>
